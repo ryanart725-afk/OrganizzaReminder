@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Extract extension sources
-        run: unzip -o OrganizzaReminder_1_0_upload.zip -d .
+       run: unzip -o OrganizzaReminder_1_0_upload.zip -d .
       - uses: shreyashsaitwal/rush-cli@v2
       - run: rush build
       - uses: actions/upload-artifact@v7
