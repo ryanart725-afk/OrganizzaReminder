@@ -28,7 +28,7 @@ jobs:
         run: unzip -o OrganizzaReminder_1_0_upload.zip -d .
       - uses: shreyashsaitwal/rush-cli@v2
         with:
-                 version: latest
+         version: latest
       - name: Build extension
         run: rush build
       - run: rush build
