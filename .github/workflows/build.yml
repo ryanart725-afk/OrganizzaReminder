@@ -27,6 +27,10 @@ jobs:
       - name: Extract extension sources
         run: unzip -o OrganizzaReminder_1_0_upload.zip -d .
       - uses: shreyashsaitwal/rush-cli@v2
+        with:
+                 version: latest
+      - name: Build extension
+        run: rush build
       - run: rush build
       - uses: actions/upload-artifact@v7
         with:
