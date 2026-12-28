@@ -31,7 +31,6 @@ jobs:
          version: latest
       - name: Build extension
         run: rush build
-      - run: rush build
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ github.event.repository.name }}
