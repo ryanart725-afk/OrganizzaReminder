@@ -1,0 +1,32 @@
+name: Build OrganizzaReminder
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "OrganizzaReminder_1_0_upload.zip"
+      - ".github/workflows/build.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract extension sources
+        run: unzip -o OrganizzaReminder_1_0_upload.zip -d .
+
+      - name: Set up Rush
+        uses: shreyashsaitwal/rush-cli@v2
+
+      - name: Build extension
+        run: rush build
+
+      - name: Upload AIX
+        uses: actions/upload-artifact@v4
+        with:
+          name: OrganizzaReminder-AIX
+          path: out/*.aix
+          if-no-files-found: error
